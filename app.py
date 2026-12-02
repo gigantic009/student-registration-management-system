@@ -1,8 +1,9 @@
+import os
 import sqlite3
 from pathlib import Path
 from flask import Flask, render_template, request, redirect, url_for, flash
 app=Flask(__name__)
-app.secret_key="srms-local-demo-secret"
+app.config.update(\n SECRET_KEY=os.environ.get("FLASK_SECRET_KEY"),\n SESSION_COOKIE_HTTPONLY=True,\n SESSION_COOKIE_SAMESITE="Lax",\n SESSION_COOKIE_SECURE=os.environ.get("FLASK_COOKIE_SECURE", "false").lower() == "true",\n)\nif not app.config["SECRET_KEY"]:\n raise RuntimeError("Set FLASK_SECRET_KEY in the environment before starting the application.")
 DB=Path(__file__).with_name("students.db")
 def db():
  c=sqlite3.connect(DB); c.row_factory=sqlite3.Row; return c
@@ -49,4 +50,4 @@ def edit(id):
 def delete(id):
  with db() as c: c.execute("DELETE FROM students WHERE id=?",(id,))
  flash("Student record deleted.","success"); return redirect(url_for("students"))
-if __name__=="__main__": app.run(debug=True)
+if __name__=="__main__": app.run(debug=False)
