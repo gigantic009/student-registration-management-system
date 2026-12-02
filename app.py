@@ -8,7 +8,14 @@ from argon2 import PasswordHasher, exceptions as argon2_exceptions
 from pathlib import Path
 from flask import Flask, render_template, request, redirect, url_for, flash, session, abort
 app=Flask(__name__)
-app.config.update(\n SECRET_KEY=os.environ.get("FLASK_SECRET_KEY"),\n SESSION_COOKIE_HTTPONLY=True,\n SESSION_COOKIE_SAMESITE="Lax",\n SESSION_COOKIE_SECURE=os.environ.get("FLASK_COOKIE_SECURE", "false").lower() == "true",\n)\nif not app.config["SECRET_KEY"]:\n raise RuntimeError("Set FLASK_SECRET_KEY in the environment before starting the application.")
+app.config.update(
+ SECRET_KEY=os.environ.get("FLASK_SECRET_KEY"),
+ SESSION_COOKIE_HTTPONLY=True,
+ SESSION_COOKIE_SAMESITE="Lax",
+ SESSION_COOKIE_SECURE=os.environ.get("FLASK_COOKIE_SECURE", "false").lower() == "true",
+)
+if not app.config["SECRET_KEY"]:
+ raise RuntimeError("Set FLASK_SECRET_KEY in the environment before starting the application.")
 DB=Path(__file__).with_name("students.db")
 def db():
  c=sqlite3.connect(DB); c.row_factory=sqlite3.Row; return c
