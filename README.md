@@ -27,3 +27,12 @@ Deploy using Railway: https://railway.com/new (connect this GitHub repository an
 
 ## License
 MIT
+
+## Privacy and security improvements
+
+- Student registration/edit/delete POST forms now use a session-bound CSRF token.
+- Baseline security response headers and private/no-store caching are set.
+- Student field lengths, email format and optional phone format are validated server-side.
+- `/privacy` explains what the demo stores and warns that it currently lacks authentication and role-based access controls.
+
+**Production warning:** Do not use real student data on a public deployment until authentication, authorization, secure deployment configuration, backups/retention and applicable institutional privacy requirements are addressed. Set `SRMS_SECRET_KEY` to a long random secret in the deployment environment.
